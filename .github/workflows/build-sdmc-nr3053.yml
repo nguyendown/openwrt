@@ -82,7 +82,8 @@ jobs:
         run: |
           cp configs/sdmc_nr3053.config .config
           make defconfig
-          grep -q '^CONFIG_TARGET_mediatek_filogic_DEVICE_sdmc_nr3053=y' .config
+          grep -q '^CONFIG_TARGET_mediatek_filogic_DEVICE_sdmc_nr3053=y$' .config
+          ! grep -q '^CONFIG_TARGET_MULTI_PROFILE=y$' .config
           echo "--- effective configuration ---"
           ./scripts/diffconfig.sh
 
