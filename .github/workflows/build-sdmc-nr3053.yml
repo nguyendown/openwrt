@@ -89,7 +89,11 @@ jobs:
           EOF
           make defconfig
           grep -q '^CONFIG_TARGET_mediatek_filogic_DEVICE_sdmc_nr3053=y$' .config
-          ! grep -q '^CONFIG_TARGET_MULTI_PROFILE=y$' .config
+          grep -q '^CONFIG_PACKAGE_luci-ssl=y$' .config
+          if grep -E '^(CONFIG_TARGET_MULTI_PROFILE|CONFIG_PACKAGE_luci-app-attendedsysupgrade|CONFIG_PACKAGE_owut)=y$' .config; then
+            echo "::error::Unexpected NR3053 build configuration"
+            exit 1
+          fi
           echo "--- effective configuration ---"
           ./scripts/diffconfig.sh
 
