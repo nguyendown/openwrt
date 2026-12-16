@@ -81,6 +81,12 @@ jobs:
         working-directory: openwrt
         run: |
           cp configs/sdmc_nr3053.config .config
+          cat >> .config <<EOF
+          CONFIG_IMAGEOPT=y
+          CONFIG_VERSIONOPT=y
+          CONFIG_VERSION_CODE="$(cat version) (NR3053-$(git rev-parse --short=7 HEAD))"
+          # CONFIG_VERSION_FILENAMES is not set
+          EOF
           make defconfig
           grep -q '^CONFIG_TARGET_mediatek_filogic_DEVICE_sdmc_nr3053=y$' .config
           ! grep -q '^CONFIG_TARGET_MULTI_PROFILE=y$' .config
